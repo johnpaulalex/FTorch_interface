@@ -14,12 +14,13 @@ FTorch itself is included as a git submodule under `src/`.
 FTorch_Interface versions track different CIME configurations and FTorch functionalities.
 The FTorch source code is also pinned to specific releases through the git submodule.
 Users should be aware that FTorch v2.0.0 introduced breaking API changes which are not
-yet supported by the interface and it is currently set to use FTorch `v1.0.0`.
+yet supported by the interface and it is currently set to use FTorch `v1.1.0`.
 
-| FTorch  | FTorch_Interface |
-|---------|------------------|
-| v1.0.0  | v0.0.5           |
-| v2.0.0  | TBD              |
+| FTorch  | FTorch_Interface   |
+|---------|--------------------|
+| v1.0.0  | v0.0.5             |
+| v1.1.0  | next release       |
+| v2.0.0  | TBD                |
 
 An interface release supporting v2.x is in progress.
 

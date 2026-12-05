@@ -27,10 +27,12 @@ PyTorch / LibTorch library not found (USE_FTORCH=TRUE).
     1. Use your active Python/Conda environment's PyTorch (e.g., ctsm_pylib):
          ./xmlchange TORCH_DIR=$(python3 -c "import torch; print(torch.__path__[0])")
     ---- OR ----
-    2. Download and extract standalone LibTorch (CPU) manually:
-         wget https://download.pytorch.org/libtorch/cpu/libtorch-shared-with-deps-latest.zip -O {installpath}/libtorch.zip
-         unzip {installpath}/libtorch.zip -d {installpath}
-         ./xmlchange TORCH_DIR={installpath}/libtorch
+    2. Download and extract standalone LibTorch (CPU) into a persistent
+       directory of your choice (not under the case build tree):
+         LIBTORCH_PARENT=$HOME/software
+         wget https://download.pytorch.org/libtorch/cpu/libtorch-shared-with-deps-latest.zip -O $LIBTORCH_PARENT/libtorch.zip
+         unzip $LIBTORCH_PARENT/libtorch.zip -d $LIBTORCH_PARENT
+         ./xmlchange TORCH_DIR=$LIBTORCH_PARENT/libtorch
 
   Then rerun ./case.build.
 """
@@ -85,7 +87,6 @@ def buildlib(bldroot, installpath, case):
             torch_dir and os.path.isdir(torch_dir),
             _MISSING_TORCH_MSG.format(
                 torch_dir=torch_dir if torch_dir else "(not set)",
-                installpath=installpath,
             ),
         )
         cmake_opts = '"-DCMAKE_PREFIX_PATH={} -DUSE_FTORCH={} "'.format(
